@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useAsciiStore } from '@/store/useAsciiStore';
-import { imageToAscii, CHAR_SETS, getGradientColor } from '@/utils/asciiUtils';
+import { imageToAscii, CHAR_SETS, getGradientColor, getVisibleChar } from '@/utils/asciiUtils';
 import { ImageOff } from 'lucide-react';
 
 export default function AsciiPreview() {
@@ -43,7 +43,7 @@ export default function AsciiPreview() {
         }
         return (
           <span key={`${y}-${x}`} style={{ color }}>
-            {charData.char}
+            {getVisibleChar(charData.char)}
           </span>
         );
       });

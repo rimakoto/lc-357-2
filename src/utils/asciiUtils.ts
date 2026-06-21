@@ -61,6 +61,10 @@ export function interpolateColor(
   };
 }
 
+export function getVisibleChar(char: string): string {
+  return char === ' ' ? '·' : char;
+}
+
 export function getGradientColor(
   brightness: number,
   gradientPreset: string,
@@ -182,7 +186,7 @@ export function exportAsciiAsImage(
           b = color.b;
         }
         ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillText(charData.char, 10 + x * charWidth, 10 + y * lineHeight);
+        ctx.fillText(getVisibleChar(charData.char), 10 + x * charWidth, 10 + y * lineHeight);
       });
     });
   }
